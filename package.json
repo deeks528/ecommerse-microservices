@@ -1,0 +1,26 @@
+{
+  "name": "localmart-microservices",
+  "version": "1.0.0",
+  "description": "Microservices e-commerce prototype",
+  "private": true,
+  "workspaces": [
+    "gateway",
+    "auth-service",
+    "product-service",
+    "cart-service",
+    "order-service",
+    "review-service",
+    "admin-service",
+    "notification-service",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=gateway\" \"npm run dev --workspace=auth-service\" \"npm run dev --workspace=product-service\" \"npm run dev --workspace=cart-service\" \"npm run dev --workspace=order-service\" \"npm run dev --workspace=review-service\" \"npm run dev --workspace=admin-service\" \"npm run dev --workspace=notification-service\"",
+    "install:all": "npm install && npm install --workspace=gateway && npm install --workspace=auth-service && npm install --workspace=product-service && npm install --workspace=cart-service && npm install --workspace=order-service && npm install --workspace=review-service && npm install --workspace=admin-service && npm install --workspace=notification-service",
+    "start:all": "concurrently \"cd gateway && npm start\" \"cd auth-service && npm start\" \"cd product-service && npm start\" \"cd cart-service && npm start\" \"cd order-service && npm start\" \"cd review-service && npm start\" \"cd admin-service && npm start\" \"cd notification-service && npm start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
